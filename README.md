@@ -1,5 +1,8 @@
 # component-crypto
 
+安装后可在 mrX 根目录下的 `components/crypto/README.md` 离线查阅本包说明。
+示例跟随 `main` 分支；可复现构建请将 `main` 换成已验证的完整提交 ID。
+
 [mrX](https://github.com/mrXena/mrX) 可选组件，提供不依赖平台硬件的纯软件密码学基础库，
 包含 SHA-256、HMAC-SHA-256、NIST P-256（secp256r1）曲线运算与 ECDSA P-256 验签。
 
@@ -8,7 +11,7 @@
 在支持 `package` 命令的 mrX 根目录执行：
 
 ```bash
-python scripts package install https://github.com/mrXena/component-crypto.git --ref v1.0.0
+python scripts package install https://github.com/mrXena/component-crypto.git --ref main
 python scripts package status crypto --check
 python scripts kconfig
 ```
@@ -21,7 +24,7 @@ python scripts kconfig
 
 ```toml
 [packages]
-crypto = { git = "https://github.com/mrXena/component-crypto.git", ref = "v1.0.0" }
+crypto = { git = "https://github.com/mrXena/component-crypto.git", ref = "main" }
 ```
 
 卸载时执行 `python scripts package uninstall crypto`，然后重新运行 `python scripts kconfig`。

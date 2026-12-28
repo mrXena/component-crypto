@@ -7,5 +7,6 @@ license = "Apache-2.0"
 repository = "https://github.com/mrXena/component-crypto"
 
 [files]
+"README.md" = "components/crypto/README.md"
 "include" = "include/mrX/components/crypto"
 "src" = "components/crypto"
