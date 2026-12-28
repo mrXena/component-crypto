@@ -4,7 +4,7 @@ version = "1.0.0"
 description = "Cryptographic algorithms for mrX"
 authors = ["MacRsh"]
 license = "Apache-2.0"
-repository = "https://github.com/Mac-Rsh/mrX-component-crypto"
+repository = "https://github.com/mrXena/component-crypto"
 
 [files]
 "include" = "include/mrX/components/crypto"

@@ -1,12 +1,12 @@
-# mrX-component-crypto
+# component-crypto
 
-[mrX](https://github.com/Mac-Rsh/mrX) 可选组件，提供 SHA-256、HMAC-SHA-256、
+[mrX](https://github.com/mrXena/mrX) 可选组件，提供 SHA-256、HMAC-SHA-256、
 P-256 和 ECDSA P-256 签名验证。
 
 在支持 `package` 命令的 mrX 根目录执行：
 
 ```bash
-python scripts package install https://github.com/Mac-Rsh/mrX-component-crypto.git --ref v1.0.0
+python scripts package install https://github.com/mrXena/component-crypto.git --ref v1.0.0
 python scripts package status crypto --check
 python scripts kconfig
 ```
@@ -19,7 +19,7 @@ python scripts kconfig
 
 ```toml
 [packages]
-crypto = { git = "https://github.com/Mac-Rsh/mrX-component-crypto.git", ref = "v1.0.0" }
+crypto = { git = "https://github.com/mrXena/component-crypto.git", ref = "v1.0.0" }
 ```
 
 卸载时执行 `python scripts package uninstall crypto`，然后重新运行 `python scripts kconfig`。
