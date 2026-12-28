@@ -1,16 +1,58 @@
 # component-crypto
 
-安装后可在 mrX 根目录下的 `components/crypto/README.md` 离线查阅本包说明。
-示例跟随 `main` 分支；可复现构建请将 `main` 换成已验证的完整提交 ID。
+<p align="left">
+  <a href="https://github.com/mrXena/component-crypto/stargazers"><img src="https://img.shields.io/github/stars/mrXena/component-crypto?style=flat-square&logo=github&label=GitHub%20Stars" alt="GitHub stars"></a>
+  <a href="https://github.com/mrXena/component-crypto/network/members"><img src="https://img.shields.io/github/forks/mrXena/component-crypto?style=flat-square&logo=github&label=GitHub%20Forks" alt="GitHub forks"></a>
+  <a href="https://github.com/mrXena/component-crypto/actions/workflows/ci.yml"><img src="https://github.com/mrXena/component-crypto/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/mrXena/component-crypto/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square" alt="License"></a>
+  <img src="https://img.shields.io/badge/Language-C11-00599C?style=flat-square" alt="C11">
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+">
+</p>
+
+简体中文 | [English](https://github.com/mrXena/component-crypto/blob/main/README_en.md)
 
 [mrX](https://github.com/mrXena/mrX) 可选组件，提供不依赖平台硬件的纯软件密码学基础库，
 包含 SHA-256、HMAC-SHA-256、NIST P-256（secp256r1）曲线运算与 ECDSA P-256 验签。
 
+[安装与卸载](#安装与卸载) · [选择功能](#选择功能) · [本地验证](#本地验证与持续集成) · [文档导航](#文档导航)
+
+## 架构概览
+
+```text
+Application -> <mrX/components/crypto/...>
+               |-- HMAC-SHA-256 -> SHA-256
+               `-- ECDSA P-256 verification -> P-256
+Kconfig -> mr_config.h -> enabled modules
+```
+
+## 目录结构
+
+```text
+component-crypto/
+├── include/Kconfig    功能选择
+├── include/sha/       摘要和认证头文件
+├── include/ecc/       曲线和验签头文件
+├── src/sha/           摘要与消息认证
+├── src/ecc/           曲线运算与验签
+├── tests/vectors.c    标准测试向量
+├── ci/run.py          本地验证入口
+└── package.toml       crypto
+```
+
+## 选择功能
+
+| 应用需求 | 入口 | 接入要点 |
+|---|---|---|
+| 计算数据摘要 | [SHA-256](#sha-256) | 大文件可分块输入，输出为 32 字节 |
+| 使用共享密钥认证消息 | [HMAC-SHA-256](#hmac-sha-256) | 自动启用 SHA-256，密钥由调用方提供 |
+| 验证已有签名 | [ECDSA P-256](#p-256-与-ecdsa-p-256) | 输入为摘要和固定宽度签名分量，应用负责解析外层格式 |
+
 ## 安装与卸载
 
-在支持 `package` 命令的 mrX 根目录执行：
+准备 Python 3.11+ 和 Git，在 mrX `develop` 根目录执行。示例使用 `main`，正式工程请固定完整提交 ID：
 
 ```bash
+python -m pip install -r scripts/requirements.txt
 python scripts package install https://github.com/mrXena/component-crypto.git --ref main
 python scripts package status crypto --check
 python scripts kconfig
@@ -28,6 +70,8 @@ crypto = { git = "https://github.com/mrXena/component-crypto.git", ref = "main" 
 ```
 
 卸载时执行 `python scripts package uninstall crypto`，然后重新运行 `python scripts kconfig`。
+
+安装后可离线查阅 `components/crypto/README.md`。
 
 ## 功能概览
 
@@ -173,3 +217,31 @@ if (!mr_ecdsa_p256_verify(&ecdsa, &public_key, digest, &signature)) {
   `include/mrX/components/crypto/`；实现源码位于 `src/`，安装后映射到 mrX 的 `components/crypto/`。
 
 增加算法时，应为它增加独立 Kconfig 开关和头文件，避免用户仅为一个算法引入整个 Crypto 实现。
+
+## 常见问题
+
+- 找不到头文件：检查 `include/mrX/components/crypto/` 是否存在，搜索路径应包含 mrX 的 `include/`。
+- 链接时缺少实现：核对 `mr_config.h` 中的总开关及算法开关，手工工程还需加入对应的 `components/crypto/` 源文件。
+- 小栈任务接入验签前，请按目标编译器的 `sizeof(mr_ecdsa_p256_t)` 评估工作区，并确保同一对象不会被并发修改。
+
+## 本地验证与持续集成
+
+使用 Windows 和 MinGW-w64 GCC。`tests/vectors.c` 使用已知向量检查摘要、消息认证与验签。`sha256-only` 单独检查最小配置。
+
+在本仓库根目录执行。假设已将 mrX 的 `develop` 分支检出到相邻的 `../mrX`，并安装所需工具链：
+
+```bash
+python -m pip install -r ../mrX/scripts/requirements.txt
+python ci/run.py --list
+python ci/run.py --mrx ../mrX --job win64
+```
+
+## 文档导航
+
+- [测试源码](https://github.com/mrXena/component-crypto/blob/main/tests/vectors.c) · [详细说明](#api-速查)
+- [mrX · 工程接入](https://github.com/mrXena/mrX/blob/develop/document/usage.md) · [包管理](https://github.com/mrXena/mrX/blob/develop/document/scripts/package/package.md) · [框架测试](https://github.com/mrXena/mrX/blob/develop/document/test/test.md)
+- [测试矩阵与工具链](https://github.com/mrXena/component-crypto/blob/main/ci/README.md) · [GitHub Actions](https://github.com/mrXena/component-crypto/actions/workflows/ci.yml)
+
+## 许可证
+
+[Apache-2.0](https://github.com/mrXena/component-crypto/blob/main/LICENSE)
