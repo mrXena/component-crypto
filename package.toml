@@ -8,5 +8,8 @@ repository = "https://github.com/mrXena/component-crypto"
 
 [files]
 "README.md" = "components/crypto/README.md"
+"README_en.md" = "components/crypto/README_en.md"
+"LICENSE" = "components/crypto/LICENSE"
+"documents" = "components/crypto/documents"
 "include" = "include/mrX/components/crypto"
 "src" = "components/crypto"
