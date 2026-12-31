@@ -2,6 +2,14 @@
 
 根据应用需要启用 SHA-256、HMAC 或 ECDSA P-256 验签，并用标准向量核对结果。
 
+## 从哪里开始
+
+| 任务 | 阅读入口 |
+|---|---|
+| 选择摘要、消息认证或验签模块并配置 Kconfig | [核心特性](../README.md#核心特性) · [快速开始](../README.md#快速开始) |
+| 查询接口、参数和返回值 | [使用说明](../README.md#api-速查) · [常见问题](../README.md#常见问题) |
+| 复现 `win64` 任务 | [测试矩阵](https://github.com/mrXena/component-crypto/blob/main/ci/README.md#测试矩阵) · [本地运行](https://github.com/mrXena/component-crypto/blob/main/ci/README.md#本地运行指南) |
+
 ## 包与接入指南
 
 | 包名 | 包目录 | 安装后的说明 |

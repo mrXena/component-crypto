@@ -16,9 +16,9 @@ pure-software cryptography base library without platform hardware dependencies,
 including SHA-256, HMAC-SHA-256, NIST P-256 (secp256r1) curve operations and
 ECDSA P-256 signature verification.
 
-[Features](#features) · [Installation and configuration](#installation-and-configuration) · [Quick start](#quick-start) · [Behavior and limitations](#behavior-and-limitations) · [Troubleshooting](#troubleshooting) · [Local checks and CI](#local-checks-and-ci)
+[Quick Start](#quick-start) · [Documentation](documents/README.md) · [Local checks and CI](#local-checks-and-ci)
 
-## Architecture
+## Architecture Overview
 
 ```text
 Application -> <mrX/components/crypto/...>
@@ -27,7 +27,16 @@ Application -> <mrX/components/crypto/...>
 Kconfig -> mr_config.h -> enabled modules
 ```
 
-## Repository layout
+## Key Features
+
+| Application need                         | Entry                                 | Integration notes                                                                            |
+|------------------------------------------|---------------------------------------|----------------------------------------------------------------------------------------------|
+| Compute a digest                         | [SHA-256](#sha-256)                   | Large inputs can be fed in chunks; the output is 32 bytes                                    |
+| Authenticate a message with a shared key | [HMAC-SHA-256](#hmac-sha-256)         | Selects SHA-256 automatically; produces a 32-byte tag from a caller-supplied key             |
+| Curve operations                         | [P-256](#p-256-and-ecdsa-p-256)       | Scalar and point operations with a caller-allocated workspace                                |
+| Verify an existing signature             | [ECDSA P-256](#p-256-and-ecdsa-p-256) | Input is a digest and fixed-width signature components; the application parses outer formats |
+
+## Directory Structure
 
 ```text
 component-crypto/
@@ -41,15 +50,6 @@ component-crypto/
 ├── ci/run.py        # local check entry point
 └── package.toml     # crypto
 ```
-
-## Features
-
-| Application need                         | Entry                                 | Integration notes                                                                            |
-|------------------------------------------|---------------------------------------|----------------------------------------------------------------------------------------------|
-| Compute a digest                         | [SHA-256](#sha-256)                   | Large inputs can be fed in chunks; the output is 32 bytes                                    |
-| Authenticate a message with a shared key | [HMAC-SHA-256](#hmac-sha-256)         | Selects SHA-256 automatically; produces a 32-byte tag from a caller-supplied key             |
-| Curve operations                         | [P-256](#p-256-and-ecdsa-p-256)       | Scalar and point operations with a caller-allocated workspace                                |
-| Verify an existing signature             | [ECDSA P-256](#p-256-and-ecdsa-p-256) | Input is a digest and fixed-width signature components; the application parses outer formats |
 
 ## Installation and configuration
 
@@ -94,7 +94,7 @@ To uninstall, run `python scripts package uninstall crypto`, then rerun
 
 After installation the offline reference is `components/crypto/README.md`.
 
-## Quick start
+## Quick Start
 
 The component headers are provided by the installed
 `include/mrX/components/crypto/` directory and are not
@@ -266,7 +266,7 @@ python ci/run.py --list
 python ci/run.py --mrx ../mrX --job win64
 ```
 
-## Documentation
+## Documentation Navigation
 
 - [Package and documentation index](documents/README.md)
 - [Test sources](https://github.com/mrXena/component-crypto/blob/main/tests/vectors.c) · [Details](#api-quick-reference)
